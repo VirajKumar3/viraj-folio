@@ -63,7 +63,7 @@ const Archive = () => {
         
         <div className="mb-24">
           <span className="mono text-brand mb-4 block">Repositories</span>
-          <h1 className="text-[10vw] leading-none uppercase font-cabinet font-black tracking-tighter">PROJECT ARCHIVE</h1>
+          <h1 className="text-[8vw] leading-none italic font-cabinet font-black uppercase tracking-tighter whitespace-nowrap">PROJECT ARCHIVE</h1>
         </div>
 
         <div className="max-w-7xl mx-auto">

@@ -107,9 +107,14 @@ const educationData = [
     period: '2023 - 2027',
   },
   {
-    degree: 'Intermediate Schooling (XII)',
+    degree: 'Intermediate ',
     institution: 'Baldwin Academy',
     period: '2020 - 2022',
+  },
+  {
+    degree: 'Matriculation ',
+    institution: 'St. Anne\'s High School',
+    period: '2018 - 2020',
   }
 ];
 

@@ -26,10 +26,10 @@ const Certifications = () => {
                 className="group relative w-[400px] border border-white/5 bg-zinc-900/50 p-8 rounded-3xl interactive"
               >
                 <span className="mono text-brand text-xs mb-4 block">{cert.date}</span>
-                <h3 className="text-2xl font-cabinet font-black text-white mb-2 leading-tight">
+                <h3 className="text-2xl font-cabinet font-black text-white mb-2 leading-tight whitespace-normal break-words">
                   {cert.title}
                 </h3>
-                <p className="text-zinc-500 font-satoshi">{cert.institution}</p>
+                <p className="text-zinc-500 font-satoshi whitespace-normal break-words">{cert.institution}</p>
                 
                 {/* Decoration */}
                 <div className="absolute top-8 right-8 w-8 h-8 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

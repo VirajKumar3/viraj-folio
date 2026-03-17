@@ -110,17 +110,16 @@ const MenuOverlay = ({ isOpen, onClose, onSelect }) => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
-            className="flex flex-col md:flex-row justify-between items-end md:items-center gap-8 border-t border-white/5 pt-12"
+            className="flex flex-col md:flex-row justify-between items-end md:items-baseline gap-8 border-t border-white/5 pt-12"
           >
-            <div className="flex gap-8">
+            <div className="flex flex-wrap gap-x-12 gap-y-4 items-baseline">
               {socialLinks.map((social) => (
                 social.name === 'Email' ? (
                   <Link 
                     key={social.name}
                     to="/contact-form"
-                    className="flex items-center gap-2 mono text-xs text-zinc-500 hover:text-brand transition-colors group"
+                    className="flex items-baseline gap-2 mono text-[10px] tracking-widest text-zinc-500 hover:text-brand transition-colors group"
                   >
-                    <span className="group-hover:-translate-y-1 transition-transform">{social.icon}</span>
                     {social.name.toUpperCase()}
                   </Link>
                 ) : (
@@ -129,18 +128,17 @@ const MenuOverlay = ({ isOpen, onClose, onSelect }) => {
                     href={social.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 mono text-xs text-zinc-500 hover:text-brand transition-colors group"
+                    className="flex items-baseline gap-2 mono text-[10px] tracking-widest text-zinc-500 hover:text-brand transition-colors group"
                   >
-                    <span className="group-hover:-translate-y-1 transition-transform">{social.icon}</span>
                     {social.name.toUpperCase()}
                   </a>
                 )
               ))}
             </div>
 
-            <div className="flex flex-col items-end mono text-[10px] text-zinc-600">
+            <div className="flex flex-col items-end mono text-[10px] tracking-widest text-zinc-600 leading-none">
               <span className="text-zinc-400">PATNA, IN</span>
-              <span>{time.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' })} IST</span>
+              <span className="opacity-50 mt-1">{time.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' })} IST</span>
             </div>
           </motion.div>
 

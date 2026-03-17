@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const Hero = () => {
   return (
     <div className="section-container relative overflow-hidden">
-      {/* Mesh Blob for Depth */}
+      {}
       <motion.div 
         animate={{ 
           scale: [1, 1.2, 1],
@@ -51,7 +51,7 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Side Label */}
+      {}
       <div className="absolute right-[-5vw] top-1/2 -translate-y-1/2 rotate-90 hidden lg:block pointer-events-none opacity-5">
         <h2 className="text-[15vw] font-cabinet font-black leading-none">PORTFOLIO</h2>
       </div>

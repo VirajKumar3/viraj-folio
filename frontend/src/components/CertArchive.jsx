@@ -37,7 +37,7 @@ const CertArchive = () => {
         
         <div className="mb-24">
           <span className="mono text-brand mb-4 block">Recognition</span>
-          <h1 className="text-[10vw] leading-none uppercase font-cabinet font-black tracking-tighter">CERTIFICATE ARCHIVE</h1>
+          <h1 className="text-[7vw] leading-none italic font-cabinet font-black uppercase tracking-tighter whitespace-nowrap">CERTIFICATE ARCHIVE</h1>
         </div>
 
         <div className="max-w-[1400px] mx-auto">
@@ -72,10 +72,10 @@ const CertArchive = () => {
                     <span className="mono text-zinc-600">CERT #{String(idx + 1).padStart(2, '0')}</span>
                   </div>
                   
-                  <h3 className="text-xl md:text-2xl font-cabinet font-black text-white mb-2 leading-tight">
+                  <h3 className="text-xl md:text-2xl font-cabinet font-black text-white mb-2 leading-tight break-words">
                     {cert.title}
                   </h3>
-                  <h4 className="text-lg text-zinc-500 italic mb-4">
+                  <h4 className="text-lg text-zinc-500 italic mb-4 break-words">
                     {cert.institution}
                   </h4>
                   <p className="text-sm text-zinc-400 font-satoshi leading-relaxed mb-6 line-clamp-2">

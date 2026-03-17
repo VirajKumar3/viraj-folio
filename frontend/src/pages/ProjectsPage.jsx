@@ -10,7 +10,8 @@ const allProjects = [
     tech: ['React', 'Node.js', 'Express', 'MongoDB'],
     github: 'https://github.com/VirajKumar3/ClaraMed',
     live: '#',
-    year: '2024'
+    year: '2024',
+    image: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&q=80&w=800&h=450'
   },
   {
     title: 'Enterprise CRM',
@@ -88,36 +89,31 @@ const allProjects = [
 
 const ProjectsPage = () => {
   return (
-    <div className="relative w-full min-h-screen pt-24 pb-20 bg-transparent">
+    <div className="relative w-full min-h-screen pt-24 pb-20 bg-bg">
       {/* Dynamic Background */}
-      <div className="fixed inset-0 z-[-1] bg-slate-50 dark:bg-slate-900 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(59,130,246,0.15),rgba(255,255,255,0))] transition-colors duration-500"></div>
+      <MeshBackground />
       
       {/* Navbar Minimal */}
-      <nav className="fixed top-4 left-4 right-4 z-50 glass rounded-full max-w-7xl mx-auto">
-        <div className="px-6 sm:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-slate-900 dark:hover:text-white transition-colors group font-medium">
-              <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600">
-              Viraj Kumar Singh
-            </span>
-          </div>
+      <nav className="fixed top-8 left-8 right-8 z-50">
+        <div className="max-w-7xl mx-auto">
+          <Link to="/" className="flex items-center gap-2 mono text-zinc-500 hover:text-brand transition-colors group">
+            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+            BACK TO HOME
+          </Link>
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 pt-20">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 mt-8"
+          transition={{ duration: 0.8 }}
+          className="mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-4">All Projects & Code</h1>
-          <div className="h-1 w-20 bg-blue-500 rounded-full"></div>
-          <p className="mt-6 text-slate-600 dark:text-slate-400 max-w-2xl text-lg">
-            A comprehensive list of my software engineering projects, open-source contributions, and personal experiments over the years.
+          <span className="mono text-brand mb-4 block">Selected Works</span>
+          <h1 className="text-[8vw] leading-none italic font-cabinet font-black uppercase tracking-tighter whitespace-nowrap">PROJECT ARCHIVE</h1>
+          <p className="mt-8 text-zinc-500 max-w-2xl text-lg font-satoshi leading-relaxed">
+            A comprehensive list of legacy builds, open-source contributions, and experimental logic developed over the years.
           </p>
         </motion.div>
 
@@ -126,38 +122,54 @@ const ProjectsPage = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass p-8 rounded-[32px] hover:bg-slate-200/50 dark:hover:bg-white/10 transition-all duration-300 flex flex-col h-full group border border-slate-300 dark:border-white/5 shadow-2xl saturate-150"
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: index * 0.1 }}
+              className="group relative aspect-video rounded-[2rem] border border-white/5 overflow-hidden bg-zinc-900/50 interactive flex flex-col justify-end p-8"
             >
-              <div className="flex justify-between items-start mb-6">
-                <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 text-xs font-bold rounded-full border border-blue-200 dark:border-blue-500/20 shadow-sm">
-                  {project.year}
-                </span>
-                <div className="flex gap-3">
-                  <a href={project.github} className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                    <Github size={20} />
-                  </a>
-                  <a href={project.live} className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                    <ExternalLink size={20} />
-                  </a>
+              {/* Image Aspect ratio matches home projects */}
+              {project.image && (
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-30" 
+                />
+              )}
+              
+              <div className="relative z-10">
+                <div className="flex justify-between items-start mb-4">
+                  <span className="mono text-brand text-xs uppercase tracking-widest">
+                    {project.year} — {project.tech[0]}
+                  </span>
+                  <div className="flex gap-4">
+                    <a href={project.github} className="text-zinc-500 hover:text-brand transition-colors">
+                      <Github size={18} />
+                    </a>
+                    {project.live !== '#' && (
+                      <a href={project.live} className="text-zinc-500 hover:text-brand transition-colors">
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-cabinet font-black text-white mb-2 group-hover:text-brand transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-zinc-400 font-satoshi text-xs leading-relaxed line-clamp-2">
+                  {project.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  {project.tech.map((tech, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-white/5 border border-white/10 rounded-full text-[9px] mono text-zinc-300">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-              
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-grow mb-6">
-                {project.description}
-              </p>
-              
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {project.tech.map((tech, i) => (
-                  <span key={i} className="text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-200/50 dark:bg-white/5 px-2.5 py-1 rounded-md border border-slate-300 dark:border-white/10">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+
+              {/* Hover Glow */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
             </motion.div>
           ))}
         </div>
