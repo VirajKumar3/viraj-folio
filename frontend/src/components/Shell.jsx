@@ -26,10 +26,47 @@ const Shell = ({ children }) => {
     }
   }, [activeIndex, isScrolling]);
 
+  // Fix 100vh on mobile (browser chrome dynamically resizes viewport)
+  useEffect(() => {
+    const setVh = () => {
+      document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+    };
+    setVh();
+    window.addEventListener('resize', setVh);
+    return () => window.removeEventListener('resize', setVh);
+  }, []);
+
   useEffect(() => {
     const onWheel = (e) => handleScroll(e.deltaY);
     window.addEventListener('wheel', onWheel);
     return () => window.removeEventListener('wheel', onWheel);
+  }, [handleScroll]);
+
+  useEffect(() => {
+    let touchStartY = 0;
+    let touchStartX = 0;
+
+    const onTouchStart = (e) => {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    };
+
+    const onTouchEnd = (e) => {
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      const deltaX = Math.abs(touchStartX - e.changedTouches[0].clientX);
+      // Only trigger if vertical swipe is dominant and >= 40px
+      if (Math.abs(deltaY) > 40 && Math.abs(deltaY) > deltaX) {
+        handleScroll(deltaY);
+      }
+    };
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
   }, [handleScroll]);
 
   return (
@@ -43,7 +80,7 @@ const Shell = ({ children }) => {
         
         <Header />
         
-        <main className="relative z-10 w-full h-screen">
+        <main className="relative z-10 w-full" style={{ height: 'calc(var(--vh, 1vh) * 100)' }}>
           {sections.map((sectionId, index) => (
             <AnimatePresence key={sectionId}>
               {index === activeIndex && (

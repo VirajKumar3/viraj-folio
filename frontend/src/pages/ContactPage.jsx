@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
+  const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -13,23 +14,26 @@ const ContactPage = () => {
     if (!formData.name || !formData.message) return;
 
     setStatus('loading');
+    setErrorMessage('');
     try {
-      const response = await fetch('http://localhost:5000/api/contact', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
       
       const data = await response.json();
-      if (data.success) {
+      if (response.ok && data.success) {
         setStatus('success');
         setFormData({ name: '', message: '' });
       } else {
         setStatus('error');
+        setErrorMessage(data.error || 'Something went wrong. Try again.');
       }
     } catch (err) {
       console.error(err);
       setStatus('error');
+      setErrorMessage('Unable to connect to the server. Please check your internet connection and try again.');
     }
   };
 
@@ -122,7 +126,7 @@ const ContactPage = () => {
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-3 text-red-500 mono text-xs"
               >
-                <AlertCircle size={16} /> Something went wrong. Try again.
+                <AlertCircle size={16} /> {errorMessage || 'Something went wrong. Try again.'}
               </motion.div>
             )}
           </AnimatePresence>
